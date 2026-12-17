@@ -1,0 +1,450 @@
+{
+  "sky/backdrop_sunset": {
+    "file": "sky/backdrop_sunset.webp",
+    "w": 1024,
+    "h": 576,
+    "anchorX": 512.0,
+    "anchorY": 288.0,
+    "kb": 129.4
+  },
+  "sky/cloud_sunset_1": {
+    "file": "sky/cloud_sunset_1.webp",
+    "w": 512,
+    "h": 152,
+    "anchorX": 256.0,
+    "anchorY": 76.0,
+    "kb": 18.3
+  },
+  "sky/cloud_sunset_2": {
+    "file": "sky/cloud_sunset_2.webp",
+    "w": 512,
+    "h": 132,
+    "anchorX": 256.0,
+    "anchorY": 66.0,
+    "kb": 16.5
+  },
+  "sky/cloud_sunset_3": {
+    "file": "sky/cloud_sunset_3.webp",
+    "w": 512,
+    "h": 135,
+    "anchorX": 256.0,
+    "anchorY": 67.5,
+    "kb": 16.4
+  },
+  "sky/cloud_sunset_4": {
+    "file": "sky/cloud_sunset_4.webp",
+    "w": 512,
+    "h": 114,
+    "anchorX": 256.0,
+    "anchorY": 57.0,
+    "kb": 15.2
+  },
+  "sky/cloud_sunset_5": {
+    "file": "sky/cloud_sunset_5.webp",
+    "w": 512,
+    "h": 132,
+    "anchorX": 256.0,
+    "anchorY": 66.0,
+    "kb": 17.5
+  },
+  "sky/cloud_sunset_6": {
+    "file": "sky/cloud_sunset_6.webp",
+    "w": 512,
+    "h": 129,
+    "anchorX": 256.0,
+    "anchorY": 64.5,
+    "kb": 18.6
+  },
+  "sky/cloud_sunset_7": {
+    "file": "sky/cloud_sunset_7.webp",
+    "w": 512,
+    "h": 119,
+    "anchorX": 256.0,
+    "anchorY": 59.5,
+    "kb": 15.5
+  },
+  "sky/cloud_sunset_8": {
+    "file": "sky/cloud_sunset_8.webp",
+    "w": 512,
+    "h": 121,
+    "anchorX": 256.0,
+    "anchorY": 60.5,
+    "kb": 16.5
+  },
+  "sky/cloud_sunset_9": {
+    "file": "sky/cloud_sunset_9.webp",
+    "w": 512,
+    "h": 125,
+    "anchorX": 256.0,
+    "anchorY": 62.5,
+    "kb": 17.4
+  },
+  "sky/cloud_sunset_10": {
+    "file": "sky/cloud_sunset_10.webp",
+    "w": 466,
+    "h": 175,
+    "anchorX": 233.0,
+    "anchorY": 87.5,
+    "kb": 14.9
+  },
+  "sky/cloud_sunset_11": {
+    "file": "sky/cloud_sunset_11.webp",
+    "w": 512,
+    "h": 136,
+    "anchorX": 256.0,
+    "anchorY": 68.0,
+    "kb": 17.0
+  },
+  "sky/cloud_sunset_12": {
+    "file": "sky/cloud_sunset_12.webp",
+    "w": 500,
+    "h": 152,
+    "anchorX": 250.0,
+    "anchorY": 76.0,
+    "kb": 14.3
+  },
+  "sky/cloud_sunset_13": {
+    "file": "sky/cloud_sunset_13.webp",
+    "w": 512,
+    "h": 127,
+    "anchorX": 256.0,
+    "anchorY": 63.5,
+    "kb": 15.8
+  },
+  "sky/cloud_sunset_14": {
+    "file": "sky/cloud_sunset_14.webp",
+    "w": 324,
+    "h": 89,
+    "anchorX": 162.0,
+    "anchorY": 44.5,
+    "kb": 6.7
+  },
+  "sky/cloud_white_1": {
+    "file": "sky/cloud_white_1.webp",
+    "w": 420,
+    "h": 176,
+    "anchorX": 210.0,
+    "anchorY": 88.0,
+    "kb": 18.0
+  },
+  "sky/cloud_white_2": {
+    "file": "sky/cloud_white_2.webp",
+    "w": 420,
+    "h": 189,
+    "anchorX": 210.0,
+    "anchorY": 94.5,
+    "kb": 18.6
+  },
+  "sky/cloud_white_3": {
+    "file": "sky/cloud_white_3.webp",
+    "w": 420,
+    "h": 182,
+    "anchorX": 210.0,
+    "anchorY": 91.0,
+    "kb": 18.3
+  },
+  "decor/tree_a": {
+    "file": "decor/tree_a.webp",
+    "w": 674,
+    "h": 900,
+    "anchorX": 337.0,
+    "anchorY": 900,
+    "kb": 262.7
+  },
+  "decor/tree_b": {
+    "file": "decor/tree_b.webp",
+    "w": 669,
+    "h": 900,
+    "anchorX": 334.5,
+    "anchorY": 900,
+    "kb": 254.9
+  },
+  "decor/tree_vine_lantern": {
+    "file": "decor/tree_vine_lantern.webp",
+    "w": 612,
+    "h": 900,
+    "anchorX": 306.0,
+    "anchorY": 900,
+    "kb": 174.5
+  },
+  "decor/garland_lantern": {
+    "file": "decor/garland_lantern.webp",
+    "w": 475,
+    "h": 640,
+    "anchorX": 237.5,
+    "anchorY": 0,
+    "kb": 120.3
+  },
+  "decor/garland_vine": {
+    "file": "decor/garland_vine.webp",
+    "w": 1400,
+    "h": 467,
+    "anchorX": 700.0,
+    "anchorY": 0,
+    "kb": 244.9
+  },
+  "decor/bush_strip": {
+    "file": "decor/bush_strip.webp",
+    "w": 1400,
+    "h": 353,
+    "anchorX": 700.0,
+    "anchorY": 353,
+    "kb": 159.8
+  },
+  "decor/bush_strip_trees": {
+    "file": "decor/bush_strip_trees.webp",
+    "w": 1400,
+    "h": 456,
+    "anchorX": 700.0,
+    "anchorY": 456,
+    "kb": 328.5
+  },
+  "decor/ornament_flower": {
+    "file": "decor/ornament_flower.webp",
+    "w": 900,
+    "h": 263,
+    "anchorX": 450.0,
+    "anchorY": 263,
+    "kb": 87.8
+  },
+  "decor/sparkles": {
+    "file": "decor/sparkles.webp",
+    "w": 640,
+    "h": 623,
+    "anchorX": 320.0,
+    "anchorY": 623,
+    "kb": 149.1
+  },
+  "decor/festival_gate": {
+    "file": "decor/festival_gate.webp",
+    "w": 1400,
+    "h": 500,
+    "anchorX": 700.0,
+    "anchorY": 500,
+    "kb": 349.5
+  },
+  "sky/cloud_sunset_band": {
+    "file": "sky/cloud_sunset_band.webp",
+    "w": 1200,
+    "h": 367,
+    "anchorX": 600.0,
+    "anchorY": 183.5,
+    "kb": 165.3
+  },
+  "obstacles/rock_bush_a": {
+    "file": "obstacles/rock_bush_a.webp",
+    "w": 464,
+    "h": 420,
+    "anchorX": 232.0,
+    "anchorY": 420,
+    "kb": 74.8
+  },
+  "obstacles/rock_bush_b": {
+    "file": "obstacles/rock_bush_b.webp",
+    "w": 500,
+    "h": 420,
+    "anchorX": 250.0,
+    "anchorY": 420,
+    "kb": 86.4
+  },
+  "obstacles/lotus_bush": {
+    "file": "obstacles/lotus_bush.webp",
+    "w": 664,
+    "h": 420,
+    "anchorX": 332.0,
+    "anchorY": 420,
+    "kb": 132.3
+  },
+  "characters/block_rahwana": {
+    "file": "characters/block_rahwana.webp",
+    "w": 352,
+    "h": 560,
+    "anchorX": 176.0,
+    "anchorY": 560,
+    "kb": 85.7
+  },
+  "characters/block_sarpakenaka": {
+    "file": "characters/block_sarpakenaka.webp",
+    "w": 334,
+    "h": 560,
+    "anchorX": 167.0,
+    "anchorY": 560,
+    "kb": 71.5
+  },
+  "characters/block_trijata": {
+    "file": "characters/block_trijata.webp",
+    "w": 280,
+    "h": 560,
+    "anchorX": 140.0,
+    "anchorY": 560,
+    "kb": 60.8
+  },
+  "characters/block_rama": {
+    "file": "characters/block_rama.webp",
+    "w": 408,
+    "h": 520,
+    "anchorX": 204.0,
+    "anchorY": 520,
+    "kb": 91.1
+  },
+  "characters/monkey_1": {
+    "file": "characters/monkey_1.webp",
+    "w": 345,
+    "h": 400,
+    "anchorX": 172.5,
+    "anchorY": 400,
+    "kb": 48.8
+  },
+  "characters/monkey_2": {
+    "file": "characters/monkey_2.webp",
+    "w": 423,
+    "h": 400,
+    "anchorX": 211.5,
+    "anchorY": 400,
+    "kb": 49.9
+  },
+  "characters/monkey_3": {
+    "file": "characters/monkey_3.webp",
+    "w": 431,
+    "h": 400,
+    "anchorX": 215.5,
+    "anchorY": 400,
+    "kb": 57.4
+  },
+  "characters/monkey_4": {
+    "file": "characters/monkey_4.webp",
+    "w": 364,
+    "h": 400,
+    "anchorX": 182.0,
+    "anchorY": 400,
+    "kb": 43.8
+  },
+  "characters/monkey_5": {
+    "file": "characters/monkey_5.webp",
+    "w": 385,
+    "h": 400,
+    "anchorX": 192.5,
+    "anchorY": 400,
+    "kb": 51.1
+  },
+  "characters/hanoman_1": {
+    "file": "characters/hanoman_1.webp",
+    "w": 398,
+    "h": 520,
+    "anchorX": 199.0,
+    "anchorY": 520,
+    "kb": 68.1
+  },
+  "characters/hanoman_2": {
+    "file": "characters/hanoman_2.webp",
+    "w": 435,
+    "h": 520,
+    "anchorX": 217.5,
+    "anchorY": 520,
+    "kb": 80.6
+  },
+  "characters/hanoman_3": {
+    "file": "characters/hanoman_3.webp",
+    "w": 382,
+    "h": 520,
+    "anchorX": 191.0,
+    "anchorY": 520,
+    "kb": 71.0
+  },
+  "characters/coin": {
+    "file": "characters/coin.webp",
+    "w": 160,
+    "h": 160,
+    "anchorX": 80.0,
+    "anchorY": 80.0,
+    "kb": 7.6
+  },
+  "characters/coin_big": {
+    "file": "characters/coin_big.webp",
+    "w": 220,
+    "h": 220,
+    "anchorX": 110.0,
+    "anchorY": 110.0,
+    "kb": 10.1
+  },
+  "ui/avatar_raja": {
+    "file": "ui/avatar_raja.webp",
+    "w": 160,
+    "h": 160,
+    "anchorX": 80.0,
+    "anchorY": 80.0,
+    "kb": 12.8
+  },
+  "ui/avatar_kijang": {
+    "file": "ui/avatar_kijang.webp",
+    "w": 160,
+    "h": 160,
+    "anchorX": 80.0,
+    "anchorY": 80.0,
+    "kb": 12.9
+  },
+  "ui/avatar_raja_kera": {
+    "file": "ui/avatar_raja_kera.webp",
+    "w": 160,
+    "h": 160,
+    "anchorX": 80.0,
+    "anchorY": 80.0,
+    "kb": 12.9
+  },
+  "ui/avatar_gajah": {
+    "file": "ui/avatar_gajah.webp",
+    "w": 160,
+    "h": 160,
+    "anchorX": 80.0,
+    "anchorY": 80.0,
+    "kb": 8.5
+  },
+  "ui/avatar_garuda": {
+    "file": "ui/avatar_garuda.webp",
+    "w": 160,
+    "h": 160,
+    "anchorX": 80.0,
+    "anchorY": 80.0,
+    "kb": 12.8
+  },
+  "ui/avatar_kijang_kedip": {
+    "file": "ui/avatar_kijang_kedip.webp",
+    "w": 160,
+    "h": 160,
+    "anchorX": 80.0,
+    "anchorY": 80.0,
+    "kb": 11.8
+  },
+  "ui/logo_lokacita": {
+    "file": "ui/logo_lokacita.webp",
+    "w": 768,
+    "h": 610,
+    "anchorX": 384.0,
+    "anchorY": 305.0,
+    "kb": 119.2
+  },
+  "ui/sticker_party": {
+    "file": "ui/sticker_party.webp",
+    "w": 492,
+    "h": 512,
+    "anchorX": 246.0,
+    "anchorY": 256.0,
+    "kb": 50.7
+  },
+  "ui/sticker_laugh": {
+    "file": "ui/sticker_laugh.webp",
+    "w": 553,
+    "h": 512,
+    "anchorX": 276.5,
+    "anchorY": 256.0,
+    "kb": 65.4
+  },
+  "ui/ornament": {
+    "file": "ui/ornament.webp",
+    "w": 700,
+    "h": 204,
+    "anchorX": 350.0,
+    "anchorY": 102.0,
+    "kb": 62.0
+  }
+}

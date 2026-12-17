@@ -1,0 +1,44 @@
+{
+  "chaser": [
+    {
+      "key": "characters/chaser_rahwana_1",
+      "file": "characters/chaser_rahwana_1.webp",
+      "w": 560,
+      "h": 640,
+      "anchorX": 280.0,
+      "anchorY": 600
+    },
+    {
+      "key": "characters/chaser_rahwana_2",
+      "file": "characters/chaser_rahwana_2.webp",
+      "w": 560,
+      "h": 640,
+      "anchorX": 280.0,
+      "anchorY": 600
+    },
+    {
+      "key": "characters/chaser_rahwana_3",
+      "file": "characters/chaser_rahwana_3.webp",
+      "w": 560,
+      "h": 640,
+      "anchorX": 280.0,
+      "anchorY": 600
+    },
+    {
+      "key": "characters/chaser_rahwana_4",
+      "file": "characters/chaser_rahwana_4.webp",
+      "w": 560,
+      "h": 640,
+      "anchorX": 280.0,
+      "anchorY": 600
+    }
+  ],
+  "boost": {
+    "key": "characters/powerup_boost",
+    "file": "characters/powerup_boost.webp",
+    "w": 240,
+    "h": 240,
+    "anchorX": 120,
+    "anchorY": 120
+  }
+}

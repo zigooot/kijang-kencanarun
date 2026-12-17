@@ -1,0 +1,26 @@
+{
+  "name": "kijang-kencanarun",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "setup:mediapipe": "node tools/setup-mediapipe.mjs",
+    "assets": "python tools/process_kijang.py && python tools/process_world.py && python tools/process_extra.py && python tools/process_gameplay.py && python tools/process_sfx.py",
+    "check": "tsc --noEmit && vitest run"
+  },
+  "dependencies": {
+    "@fontsource/fredoka": "^5.3.1",
+    "@fontsource/nunito": "^5.3.1",
+    "@mediapipe/tasks-vision": "^1.4.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

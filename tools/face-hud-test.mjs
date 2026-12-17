@@ -1,0 +1,24 @@
+import { spawn } from 'node:child_process';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+const port = 9500 + Math.floor(Math.random() * 200);
+const proc = spawn('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), 'kk-fh-'))}`, '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', '--autoplay-policy=no-user-gesture-required', '--window-size=1920,1080', 'about:blank'], { stdio: 'ignore' });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let pages; for (let i = 0; i < 40; i++) { try { pages = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); if (pages.length) break; } catch {} await sleep(250); }
+const ws = new WebSocket(pages.find((p) => p.type === 'page').webSocketDebuggerUrl); await new Promise((r) => (ws.onopen = r));
+let id = 0; const pend = new Map(); const errs = [];
+ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id && pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id); } if (d.method === 'Runtime.exceptionThrown') errs.push(d.params.exceptionDetails.exception?.description ?? d.params.exceptionDetails.text); };
+const send = (method, params = {}) => new Promise((res) => { const i = ++id; pend.set(i, res); ws.send(JSON.stringify({ id: i, method, params })); });
+const ev = async (e) => (await send('Runtime.evaluate', { expression: e, returnByValue: true, awaitPromise: true })).result?.result?.value;
+const shot = async (n) => { const s = await send('Page.captureScreenshot', { format: 'png' }); writeFileSync(`_preview/${n}.png`, Buffer.from(s.result.data, 'base64')); };
+await send('Runtime.enable'); await send('Page.enable'); await send('Emulation.setDeviceMetricsOverride', { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false });
+await send('Page.navigate', { url: 'http://127.0.0.1:5173/?auto&fakehead&cpu=1' });
+await sleep(12000);
+await ev(`window.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}))`);
+await sleep(5500);
+await shot('face_hud');
+await sleep(2500); await shot('face_hud2');
+console.log('fps rAF (headless, render perangkat lunak):', await ev(`new Promise(r=>{let n=0;const t0=performance.now();const f=()=>{n++;if(performance.now()-t0>3000)r(+(n/3).toFixed(1));else requestAnimationFrame(f)};requestAnimationFrame(f)})`));
+console.log(errs.length ? errs.join(' | ') : 'tidak ada error');
+ws.close(); proc.kill(); process.exit(0);

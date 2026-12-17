@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="data:," />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Face Lab — uji kontrol wajah (opsional)</title>
+  <link rel="stylesheet" href="/src/facelab/style.css" />
+</head>
+<body>
+  <div id="stage-wrap">
+    <canvas id="stage" width="1920" height="1080"></canvas>
+    <div id="preview-box"><canvas id="preview" width="384" height="216"></canvas></div>
+    <div id="overlay">
+      <h1>KIJANG KENCANARUN</h1>
+      <p id="overlay-msg">Uji kontrol wajah</p>
+      <button id="btn-start">Aktifkan kamera</button>
+      <small>Berdiri 2 m dari layar. Semua diproses di komputer ini, tidak ada video yang dikirim atau disimpan.</small>
+    </div>
+  </div>
+  <aside id="debug" hidden></aside>
+  <script type="module" src="/src/facelab/main.ts"></script>
+</body>
+</html>

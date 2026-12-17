@@ -1,0 +1,8 @@
+node_modules/
+dist/
+_preview/
+*.log
+# dibuat oleh `npm run setup:mediapipe` (salinan dari node_modules/@mediapipe/tasks-vision/wasm)
+public/wasm/
+# sisa arsip macOS di paket suara
+**/__MACOSX/

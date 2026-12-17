@@ -1,0 +1,21 @@
+{
+  "crown": {
+    "file": "ui/crown.webp",
+    "w": 640,
+    "h": 481,
+    "anchorX": 0.5,
+    "anchorY": 0.8
+  },
+  "frame": {
+    "file": "ui/webcam_frame.webp",
+    "mask": "ui/webcam_mask.webp",
+    "w": 960,
+    "h": 540,
+    "opening": {
+      "x0": 0.0394,
+      "y0": 0.1067,
+      "x1": 0.9606,
+      "y1": 0.9178
+    }
+  }
+}

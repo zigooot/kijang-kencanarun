@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="data:," />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KIJANG KENCANARUN — Galeri UI</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0b0b14; overflow: hidden; }
+    #viewport { position: fixed; inset: 0; }
+    #artboard { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center; background: #1a1030; overflow: hidden; }
+    #nav { position: fixed; z-index: 10; right: 6px; bottom: 6px; display: flex; flex-wrap: wrap; gap: 4px; max-width: 70vw; justify-content: flex-end; }
+    #nav button { font: 12px sans-serif; padding: 4px 8px; }
+    body.hidenav #nav { display: none; }
+  </style>
+</head>
+<body>
+  <div id="viewport"><div id="artboard"><div id="ui"></div></div></div>
+  <div id="nav"></div>
+  <script type="module" src="/src/ui/gallery.ts"></script>
+</body>
+</html>

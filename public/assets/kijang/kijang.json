@@ -1,0 +1,101 @@
+{
+  "scale": 0.40829,
+  "sprites": {
+    "run1": {
+      "base": {
+        "file": "run1.webp",
+        "w": 338,
+        "h": 512,
+        "anchorX": 241.3,
+        "anchorY": 510.0,
+        "kb": 55.2
+      }
+    },
+    "run2": {
+      "base": {
+        "file": "run2.webp",
+        "w": 337,
+        "h": 512,
+        "anchorX": 95.3,
+        "anchorY": 510.4,
+        "kb": 54.7
+      }
+    },
+    "jump": {
+      "base": {
+        "file": "jump.webp",
+        "w": 433,
+        "h": 512,
+        "anchorX": 214.6,
+        "anchorY": 510.0,
+        "kb": 78.2
+      }
+    },
+    "left": {
+      "base": {
+        "file": "left.webp",
+        "w": 446,
+        "h": 501,
+        "anchorX": 106.0,
+        "anchorY": 497.7,
+        "kb": 59.9
+      }
+    },
+    "right": {
+      "base": {
+        "file": "right.webp",
+        "w": 459,
+        "h": 502,
+        "anchorX": 350.3,
+        "anchorY": 499.3,
+        "kb": 60.8
+      }
+    },
+    "hit": {
+      "base": {
+        "file": "hit.webp",
+        "w": 434,
+        "h": 456,
+        "anchorX": 229.9,
+        "anchorY": 453.6,
+        "kb": 75.5
+      }
+    },
+    "idle": {
+      "base": {
+        "file": "idle.webp",
+        "w": 413,
+        "h": 497,
+        "anchorX": 275.6,
+        "anchorY": 494.4,
+        "kb": 72.6
+      },
+      "_hd": {
+        "file": "idle_hd.webp",
+        "w": 826,
+        "h": 995,
+        "anchorX": 551.2,
+        "anchorY": 988.9,
+        "kb": 183.8
+      }
+    },
+    "gameover": {
+      "base": {
+        "file": "gameover.webp",
+        "w": 417,
+        "h": 484,
+        "anchorX": 236.2,
+        "anchorY": 481.0,
+        "kb": 70.1
+      },
+      "_hd": {
+        "file": "gameover_hd.webp",
+        "w": 834,
+        "h": 968,
+        "anchorX": 472.4,
+        "anchorY": 961.9,
+        "kb": 178.6
+      }
+    }
+  }
+}
