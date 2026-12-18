@@ -3,9 +3,20 @@ export const AVATARS = ['avatar_raja', 'avatar_kijang', 'avatar_raja_kera', 'ava
 export interface ScoreEntry {
   score: number;
   flowers: number;
+  /** avatar maskot, dipakai bila tidak ada foto pemain */
   avatar: string;
   /** epoch ms */
   at: number;
+  /** foto pemain (data URL JPEG/WebP kecil), hanya tersimpan di perangkat ini */
+  photo?: string;
+}
+
+const PHOTO_RE = /^data:image\/(jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
+export const MAX_PHOTO_CHARS = 60000;
+
+/** Hanya data URL gambar base64 yang wajar yang dianggap foto (data dari localStorage tidak dipercaya begitu saja). */
+export function validPhoto(p: unknown): p is string {
+  return typeof p === 'string' && p.length <= MAX_PHOTO_CHARS && PHOTO_RE.test(p);
 }
 
 export interface StorageLike {
@@ -31,6 +42,7 @@ export class Scoreboard {
       if (Array.isArray(raw)) {
         this.entries = raw
           .filter((e): e is ScoreEntry => typeof e?.score === 'number' && typeof e?.at === 'number')
+          .map((e) => (validPhoto(e.photo) ? e : { ...e, photo: undefined }))
           .sort((a, b) => b.score - a.score || a.at - b.at)
           .slice(0, MAX);
       }
@@ -57,12 +69,13 @@ export class Scoreboard {
   }
 
   /** Tambah hasil main. Mengembalikan peringkat (1..MAX) bila masuk papan, atau null. */
-  add(score: number, flowers: number, now = Date.now()): { rank: number | null; entry: ScoreEntry; isBest: boolean } {
+  add(score: number, flowers: number, now = Date.now(), photo?: string): { rank: number | null; entry: ScoreEntry; isBest: boolean } {
     const entry: ScoreEntry = {
       score: Math.max(0, Math.round(score)),
       flowers: Math.max(0, Math.round(flowers)),
       avatar: AVATARS[Math.floor(this.rand() * AVATARS.length) % AVATARS.length],
       at: now,
+      ...(validPhoto(photo) ? { photo } : {}),
     };
     const prevBest = this.best();
     this.entries.push(entry);

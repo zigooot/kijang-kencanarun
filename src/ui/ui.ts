@@ -1,5 +1,5 @@
 import './ui.css';
-import { AVATARS, type ScoreEntry } from '../game/scoreboard';
+import { AVATARS, validPhoto, type ScoreEntry } from '../game/scoreboard';
 
 export type ScreenName =
   | 'boot' | 'loading' | 'error' | 'title' | 'howto' | 'board'
@@ -98,7 +98,8 @@ export class GameUI {
 
     add('board', `${this.bgHtml()}
       <div class="board-wrap panel"><h2 class="display">Papan Skor</h2><ol class="board" id="board-main"></ol>
-        <p class="board-note" id="board-note"></p></div>`);
+        <p class="board-note" id="board-note"></p>
+        <p class="privacy">📷 Foto diambil saat permainan berakhir dan hanya disimpan di perangkat ini.</p></div>`);
 
     add('calibrating', `<div class="veil"><h2 class="display stroke-text">Tatap layar…</h2><div class="bar" style="width:900px"><i id="calib-fill" style="width:0"></i></div></div>`);
 
@@ -127,7 +128,7 @@ export class GameUI {
         <div style="text-align:center" id="res-best-line"></div>
         <ol class="board" id="board-result"></ol>
         <div class="result-actions"><div class="row"><button class="btn small" data-action="retry">MAIN LAGI</button><button class="btn secondary small" data-action="menu">MENU UTAMA</button></div>
-          <div class="row">${this.gestureHint()}</div><div class="auto-menu" id="auto-menu"></div></div>
+          <div class="row">${this.gestureHint()}</div><div class="auto-menu" id="auto-menu"></div><div class="privacy small">📷 Foto hanya disimpan di perangkat ini.</div></div>
       </div>`);
   }
 
@@ -220,7 +221,9 @@ export class GameUI {
       const e = entries[i];
       if (!e) return `<li class="empty"><span class="rank display">${i + 1}</span><span></span><span class="fl">—</span><span class="sc display num">—</span></li>`;
       const av = AVATARS.includes(e.avatar as (typeof AVATARS)[number]) ? e.avatar : AVATARS[0];
-      return `<li class="${i === me ? 'me' : ''}"><span class="rank display">${i + 1}</span><img src="${this.a(`ui/${av}.webp`)}" alt="">
+      // foto pemain bila ada (sudah divalidasi sebagai data URL gambar), selain itu avatar maskot
+      const media = validPhoto(e.photo) ? `<img class="photo" src="${e.photo}" alt="Foto pemain">` : `<img src="${this.a(`ui/${av}.webp`)}" alt="">`;
+      return `<li class="${i === me ? 'me' : ''}"><span class="rank display">${i + 1}</span>${media}
         <span class="fl">${fmt(e.flowers)} bunga</span><span class="sc display num">${fmt(e.score)}</span></li>`;
     }).join('');
   }

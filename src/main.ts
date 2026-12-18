@@ -8,6 +8,7 @@ import { AudioBus } from './game/audio';
 import { FaceTracker } from './input/face-tracker';
 import { InputMapper } from './input/mapper';
 import { FacePreview } from './input/preview';
+import { SnapshotCamera } from './input/snapshot';
 import type { MapperEvent } from './input/types';
 import { BOOST_DUR, LEVEL_DIST } from './game/sim';
 
@@ -30,6 +31,17 @@ const saved = JSON.parse(localStorage.getItem('kk-proto-cfg') ?? '{}');   // amb
 const mapper = new InputMapper(saved);
 const tracker = new FaceTracker({ delegate: params.has('cpu') ? 'CPU' : 'GPU', baseUrl: BASE });
 const facePreview = new FacePreview(preview, BASE);
+// foto pemain untuk papan skor: dari webcam, dicerminkan, bermahkota; tidak pernah dikirim keluar perangkat
+const snapshot = new SnapshotCamera(tracker.video, () => tracker.debug.head, () => facePreview.crownSource());
+const photosEnabled = !params.has('nophoto');
+let lastPhoto: { url: string; at: number } | null = null;
+let finalPhoto: string | null = null;
+let lastSnapAt = 0;
+
+function takePhoto(): string | null {
+  if (!photosEnabled || !cameraOn) return null;
+  try { return snapshot.capture(); } catch { return null; }
+}
 
 type Phase = 'loading' | 'menu' | 'calibrating' | 'countdown' | 'running' | 'paused' | 'result';
 let phase: Phase = 'loading';
@@ -81,7 +93,10 @@ function operatorStart(): void {
 }
 
 function endRun(now: number): void {
-  const r = board.add(sim.score, sim.flowers);
+  // foto saat tersandung (kalah); bila gagal pakai foto terbaru dari beberapa detik terakhir
+  const photo = finalPhoto ?? (lastPhoto && now - lastPhoto.at < 8000 ? lastPhoto.url : null);
+  finalPhoto = null;
+  const r = board.add(sim.score, sim.flowers, Date.now(), photo ?? undefined);
   const top = board.top();
   ui.setBoard(top);
   ui.setBest(board.best());
@@ -101,7 +116,10 @@ function simEvents(evs: SimEvent[], now: number): void {
       case 'lane': audio.play('lane', 0.35); break;
       case 'flower': audio.play('coin', 0.5); break;
       case 'flowerBig': audio.play('coin_big', 0.6); break;
-      case 'hit': audio.play('hit'); ui.flashHit(); break;
+      case 'hit':
+        audio.play('hit'); ui.flashHit();
+        if (sim.lives <= 0) finalPhoto = takePhoto();
+        break;
       case 'life_lost': audio.play('life_lost', 0.5); break;
       case 'boost': audio.play('boost', 0.7); ui.toast('BOOST!'); break;
       case 'boost_end': audio.play('boost_end', 0.5); break;
@@ -193,6 +211,10 @@ addEventListener('keydown', (e) => {
   const now = performance.now();
   const k = e.key;
   if (k === 'm' || k === 'M') { audio.setMuted(!audio.muted); ui.setSound(!audio.muted); }
+  else if (e.ctrlKey && e.shiftKey && k === 'Delete') {      // operator: hapus papan skor beserta semua foto
+    board.clear(); ui.setBoard([]); ui.setBest(null); lastPhoto = null; audio.play('pause');
+    console.info('papan skor dan foto dihapus');
+  }
   else if (k === 'Enter') operatorStart();
   else if (phase === 'running') {
     if (k === 'ArrowLeft' || k === 'a' || k === 'A') simEvents(sim.moveLane(-1), now);
@@ -257,6 +279,11 @@ function frame(now: number): void {
       const hud = `${sim.score}|${sim.flowers}|${sim.lives}|${sim.level}|${boostFrac}`;
       if (hud !== lastHud) { lastHud = hud; ui.setHud({ score: sim.score, flowers: sim.flowers, lives: sim.lives, level: sim.level, boost: boostFrac }); }
       if (hintUntil && now > hintUntil) { ui.showHint(false); hintUntil = 0; }
+      if (now - lastSnapAt > 1500) {                       // cadangan: foto terbaru selama bermain
+        lastSnapAt = now;
+        const url = takePhoto();
+        if (url) lastPhoto = { url, at: now };
+      }
     }
   } else if (phase === 'result') {
     const left = Math.ceil((resultAt - now) / 1000);

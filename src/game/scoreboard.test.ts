@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AVATARS, Scoreboard, type StorageLike } from './scoreboard';
+import { AVATARS, MAX_PHOTO_CHARS, Scoreboard, validPhoto, type StorageLike } from './scoreboard';
 
 function mem(): StorageLike & { data: Map<string, string> } {
   const data = new Map<string, string>();
@@ -56,6 +56,40 @@ describe('Scoreboard', () => {
     s.add(10, 0);
     s.clear();
     expect(s.best()).toBeNull();
+    expect(m.data.size).toBe(0);
+  });
+});
+
+describe('Scoreboard — foto pemain', () => {
+  const PHOTO = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==';
+  it('validPhoto hanya menerima data URL gambar base64 yang wajar', () => {
+    expect(validPhoto(PHOTO)).toBe(true);
+    expect(validPhoto('data:image/webp;base64,UklGRg==')).toBe(true);
+    for (const bad of ['', 'http://x/y.jpg', 'data:text/html;base64,PHNjcmlwdD4=', 'data:image/svg+xml;base64,PHN2Zz4=', 'data:image/jpeg;base64,abc"onerror="x', null, 5, undefined]) expect(validPhoto(bad)).toBe(false);
+    expect(validPhoto('data:image/jpeg;base64,' + 'A'.repeat(MAX_PHOTO_CHARS))).toBe(false);
+  });
+  it('foto ikut tersimpan, terbaca ulang, dan tetap ada setelah urutan berubah', () => {
+    const m = mem();
+    const s = new Scoreboard(m);
+    s.add(100, 1, 1, PHOTO);
+    s.add(300, 2, 2);
+    expect(s.top()[0].photo).toBeUndefined();
+    expect(s.top()[1].photo).toBe(PHOTO);
+    expect(new Scoreboard(m).top()[1].photo).toBe(PHOTO);
+  });
+  it('foto tidak valid dibuang (juga yang disusupkan lewat localStorage)', () => {
+    const m = mem();
+    const s = new Scoreboard(m);
+    expect(s.add(50, 0, 1, 'javascript:alert(1)').entry.photo).toBeUndefined();
+    m.setItem('kk-scoreboard-v1', JSON.stringify([{ score: 9, flowers: 0, avatar: 'avatar_raja', at: 1, photo: 'x" onerror="alert(1)' }]));
+    const t = new Scoreboard(m).top();
+    expect(t).toHaveLength(1);
+    expect(t[0].photo).toBeUndefined();
+  });
+  it('clear menghapus foto juga', () => {
+    const m = mem();
+    const s = new Scoreboard(m);
+    s.add(10, 0, 1, PHOTO); s.clear();
     expect(m.data.size).toBe(0);
   });
 });

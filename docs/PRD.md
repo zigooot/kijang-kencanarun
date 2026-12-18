@@ -5,7 +5,7 @@ Bagian dari seri LOKACITA (Vol.3, sendratari Ramayana).
 
 | | |
 |---|---|
-| Versi dokumen | 0.9 (draft, keputusan pemilik sudah dimasukkan) |
+| Versi dokumen | 1.0 (draft, keputusan pemilik sudah dimasukkan) |
 | Tanggal | 2026-12-17 |
 | Platform | Web, desktop browser, untuk **booth event** (layar besar + webcam). Mobile tidak termasuk |
 | Referensi | Temple Run, Subway Surfers |
@@ -138,7 +138,7 @@ Alternatif yang dipertimbangkan: face-api.js (tidak lagi aktif dikembangkan), Te
 - Satu pemain: bila ada beberapa wajah (keramaian booth), ikuti wajah terbesar/terdekat dan abaikan yang lain. Pada layar tunggu, wajah/jempol siapa pun yang pertama terdeteksi jelas memulai sesi.
 
 ### 5.5 Privasi
-- Video diproses lokal di browser, **tidak diunggah dan tidak disimpan**.
+- Video diproses lokal di browser, **tidak diunggah dan tidak direkam**. Satu-satunya data gambar yang disimpan adalah **foto pemain di papan skor** (satu potret kecil per entri, lihat F12), hanya di perangkat booth. Pasang tanda di booth: "Foto diambil saat permainan berakhir untuk papan skor dan hanya disimpan di perangkat ini."
 - Tampilkan pernyataan singkat sebelum meminta izin kamera.
 - Bila izin ditolak atau kamera tidak ada: tampilkan pesan untuk operator dan pakai mode keyboard cadangan.
 - Catatan teknis: akses kamera hanya jalan di **HTTPS atau localhost**.
@@ -161,7 +161,7 @@ Alternatif yang dipertimbangkan: face-api.js (tidak lagi aktif dikembangkan), Te
 | F9 | Kontrol keyboard cadangan untuk operator | Must |
 | F10 | Musik latar (gamelan) + efek suara (daftar di [SFX.md](SFX.md)), kontrol volume untuk operator | Must |
 | F11 | Pause otomatis saat wajah hilang; bila hilang > 8 detik kembali ke layar tunggu (pemain sudah pergi) | Must |
-| F12 | **Papan skor** lokal di PC booth: top 10, tampil di layar tunggu dan game over. Tanpa input nama (tidak ada keyboard); tiap entri diberi avatar karakter LOKACITA acak + skor + jam. Operator bisa mereset. Tidak menyimpan foto/video wajah | Must |
+| F12 | **Papan skor** lokal di PC booth: top 10, tampil di layar tunggu dan game over. Tanpa input nama (tidak ada keyboard); tiap entri menampilkan **foto pemain** (potret wajah bermahkota, diambil saat game berakhir) + skor + jumlah bunga; bila kamera/wajah tidak tersedia atau `?nophoto`, dipakai avatar maskot LOKACITA acak. Foto hanya di `localStorage` perangkat ini, tidak pernah diunggah. Operator menghapus semua skor dan foto dengan **Ctrl+Shift+Delete** | Must |
 | F13 | Rintangan bergerak, power-up magnet | Should |
 | F14 | Ganti zona latar tiap jarak tertentu | Should |
 | F15 | Kartu skor untuk difoto/dicetak (tanpa unggah ke internet) | Could |
@@ -322,7 +322,7 @@ Fase 1 sengaja didahulukan karena keandalan kontrol wajah dan isyarat mulai adal
 **Diputuskan (putaran 5)**
 14. Webcam USB **sudut lebar (wide)**. Dampaknya: wajah dan tangan lebih kecil di frame pada jarak 2 m, jadi pemotongan ROI di sekitar wajah (5.6) wajib, dan kamera dipasang rendah/dekat agar pemain mengisi frame. Bila uji fase 1 menunjukkan jempol tidak terbaca, siapkan opsi crop digital 1,5–2× dari video 1080p atau ganti webcam sudut sempit.
 15. Grafis bawaan (iGPU). Anggaran render: partikel dan efek post-process dibatasi, tanpa bayangan dinamis, tekstur sprite ≤ 512 px, jumlah objek di layar dibatasi, kualitas turun otomatis bila FPS < 45.
-16. Papan skor memakai avatar karakter acak sebagai pengganti nama.
+16. Papan skor memakai avatar karakter acak sebagai pengganti nama. **(Diganti 2026-12-18: foto pemain; avatar hanya cadangan.)**
 17. Efek suara: paket CC0 sudah diunduh dan dipetakan (lihat [SFX.md](SFX.md), [CREDITS.md](../CREDITS.md)).
 
 **Masih terbuka**
@@ -356,7 +356,9 @@ Fase 1 sengaja didahulukan karena keandalan kontrol wajah dan isyarat mulai adal
 - **Animasi lari:** crossfade kontinu antar-pose (tanpa pergantian mendadak) + naik-turun tiap langkah, miring, dan peregangan kecil; kecepatan langkah ikut kecepatan lari; transisi lompat, geser lane, dan tersandung memudar masuk/keluar. Frame tambahan (run3, run4) cukup ditambahkan ke daftar `RUN`.
 - Parameter uji pengembangan: `?level=6 &boost &hurt &god`.
 
-Uji otomatis: 55 tes (logika kontrol wajah, penempatan mahkota, simulasi game, papan skor), uji asap kamera palsu, dan uji alur game headless (judul → hitung mundur → main → kalah → hasil → menu).
+**Revisi papan skor (2026-12-18):** avatar maskot diganti **foto pemain**. Foto diambil dari webcam saat nyawa terakhir hilang (cadangan: potret terbaru dari 8 detik terakhir), dipotong persegi di sekitar wajah, dicerminkan seperti pratinjau, mahkota ikut tergambar, disimpan sebagai JPEG 192 px (±7 KB) di `localStorage` bersama skor. Ditampilkan bulat di papan skor (layar tunggu dan hasil). Pengaman privasi: tidak diunggah ke mana pun; catatan di layar papan skor dan hasil; operator bisa menghapus semuanya (Ctrl+Shift+Delete); bisa dimatikan dengan `?nophoto`; data foto divalidasi (hanya data URL JPEG/WebP wajar) sebelum ditampilkan. Keputusan ini **mengubah** keputusan privasi sebelumnya (tidak menyimpan foto wajah).
+
+Uji otomatis: 63 tes (logika kontrol wajah, penempatan mahkota, potret pemain, simulasi game, papan skor), uji asap kamera palsu, dan uji alur game headless (judul → hitung mundur → main → kalah → hasil → menu).
 
 Struktur kode: `src/input/` (types, mapper, face-tracker), `src/game/` (sim, render, scoreboard, audio), `src/ui/` (ui.ts + ui.css, gallery), `src/main.ts` (kontroler game), `src/facelab/` (halaman uji kontrol). Model MediaPipe dan wasm lokal di `public/models` dan `public/wasm` (`npm run setup:mediapipe`).
 

@@ -124,6 +124,9 @@
 .board li .fl { font-size: 30px; color: #6a5149; }
 .board li .sc { text-align: right; font-size: 42px; }
 .board li.empty { opacity: .45; }
+.board li img.photo { border-radius: 50%; border: 3px solid var(--ink); box-shadow: 0 0 0 3px var(--brand-gold); object-fit: cover; background: #222; }
+.privacy { text-align: center; font-size: 26px; color: #6a5149; margin: 14px 0 0; }
+.privacy.small { font-size: 22px; margin: 0; }
 .board-note { text-align: center; font-size: 30px; color: #6a5149; margin: 18px 0 0; }
 
 /* ===== Memuat / galat / boot ===== */

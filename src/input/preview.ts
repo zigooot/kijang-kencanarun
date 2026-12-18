@@ -53,6 +53,12 @@ export class FacePreview {
     }
   }
 
+  /** gambar mahkota untuk potret pemain (null sebelum dimuat) */
+  crownSource(): { img: HTMLImageElement | null; anchorX: number; anchorY: number; cfg: CrownCfg } {
+    const c = this.meta?.crown;
+    return { img: this.crown ?? null, anchorX: c?.anchorX ?? 0.5, anchorY: c?.anchorY ?? 0.8, cfg: this.cfg };
+  }
+
   async load(): Promise<void> {
     this.meta = (await (await fetch(this.base + 'assets/ui/extra.json')).json()) as Extra;
     [this.frame, this.mask, this.crown] = await Promise.all([

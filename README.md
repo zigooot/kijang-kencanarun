@@ -18,9 +18,11 @@ npm run dev                 # http://127.0.0.1:5173/
 | `/face-lab.html?debug` | Uji dan setel kontrol wajah (ambang tersimpan dan dipakai game) |
 | `/ui-gallery.html` | Semua layar UI tanpa kamera |
 
-Parameter URL game: `?nocam` tanpa kamera (keyboard: Enter mulai, panah/A/D lane, Spasi lompat, M bisu) · `?auto` muat otomatis · `?cpu=1` deteksi di CPU · `?crownScale=1.2&crownLift=0.07&crownXOff=0` setel mahkota · uji: `?level=6 &boost &hurt &god`.
+Parameter URL game: `?nocam` tanpa kamera (keyboard: Enter mulai, panah/A/D lane, Spasi lompat, M bisu) · `?auto` muat otomatis · `?cpu=1` deteksi di CPU · `?crownScale=1.2&crownLift=0.07&crownXOff=0` setel mahkota · `?nophoto` matikan foto papan skor · uji: `?level=6 &boost &hurt &god &fakehead`.
 
-Pemeriksaan: `npm run check` (typecheck + 55 tes) · `npm run build` (hasil di `dist/`, buka lewat `localhost` agar kamera diizinkan).
+Operator: **Ctrl+Shift+Delete** menghapus papan skor beserta semua foto pemain (foto hanya tersimpan di perangkat ini).
+
+Pemeriksaan: `npm run check` (typecheck + 63 tes) · `npm run build` (hasil di `dist/`, buka lewat `localhost` agar kamera diizinkan).
 
 ## Struktur
 

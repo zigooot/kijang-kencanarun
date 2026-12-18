@@ -6,9 +6,10 @@ import { join } from 'node:path';
 
 const url = process.argv[2] ?? 'http://127.0.0.1:5173/?nocam&auto';
 const outDir = process.argv[3] ?? '_preview';
+const initialWait = Number(process.argv[4] ?? 3500);
 const port = 9700 + Math.floor(Math.random() * 200);
 const proc = spawn('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', [
-  '--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), 'kk-play-'))}`,
+  '--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), 'kk-play-'))}`, '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream',
   '--window-size=1920,1080', '--autoplay-policy=no-user-gesture-required', 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let pages;
@@ -28,7 +29,7 @@ const screen = () => ev(`document.querySelector('#ui .screen.on')?.dataset.scree
 await send('Runtime.enable'); await send('Log.enable'); await send('Page.enable');
 await send('Emulation.setDeviceMetricsOverride', { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false });
 await send('Page.navigate', { url });
-await sleep(3500);
+await sleep(initialWait);
 console.log('layar awal:', await screen()); await shot('1_title');
 await key('Enter'); await sleep(1300);
 console.log('setelah Enter:', await screen()); await shot('2_countdown');
@@ -51,5 +52,7 @@ await sleep(800); await shot('4_result');
 console.log('hud/result teks:', await ev(`document.querySelector('#res-score')?.textContent + ' skor, ' + document.querySelector('#res-flowers')?.textContent + ' bunga, best=' + document.querySelector('#res-best-line')?.textContent`));
 await sleep(11000);
 console.log('setelah 11 dtk di hasil:', await screen());
+const ph = await ev(`(JSON.parse(localStorage.getItem('kk-scoreboard-v1')||'[]')[0]||{}).photo||''`);
+if (ph) { writeFileSync(`${outDir}/photo_snapshot.jpg`, Buffer.from(ph.split(',')[1], 'base64')); console.log('foto papan skor tersimpan,', Math.round(ph.length / 1024), 'KB (data URL)'); } else console.log('tidak ada foto di papan skor');
 console.log(errs.length ? 'ERRORS:\n' + errs.join('\n') : 'tidak ada error console');
 ws.close(); proc.kill(); process.exit(0);
